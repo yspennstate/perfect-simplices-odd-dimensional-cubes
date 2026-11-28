@@ -1,0 +1,614 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\vertex}{\operatorname{ver}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Perfect simplices in odd-dimensional cubes]{Perfect simplices in odd-dimensional cubes and the
+strictness threshold for linear interpolation}
+\author{Yitzchak Shmalo}
+\date{28 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@gmail.com}
+\subjclass[2020]{52A40, 52B11, 41A05, 41A10}
+\keywords{cube, simplex, absorption index, perfect simplex, Lagrange interpolation, projector norm}
+
+\begin{abstract}
+The absorption index $\xi(S)$ of a simplex $S$ in the cube $Q_n=[-1,1]^n$ is the least ratio of a homothety about
+its centre of gravity that carries $S$ onto a set containing $Q_n$, and $\xi_n$ is its minimum over all such
+simplices. For odd $n$ we construct, from a binary tree, simplices with rational vertices and $Q_n\subset nS$, with every vertex
+of $Q_n$ on $\partial(nS)$. Hence $\xi_n=n$ for every odd $n$, as conjectured by Nevskii and Ukhalov; this was known for $n\le11$ and when a
+Hadamard matrix of order $n+1$ exists, and perfect simplices in the sense of Nevskii and Ukhalov exist in every odd dimension,
+which was open for odd $n>5$. For even $n$ we get $\xi_n\le n+2/(n+2)$. Let
+$\theta_n$ be the least norm of a linear interpolation projector with nodes in $Q_n$. Nevskii proved
+$\xi_n\le\frac{n+1}{2}(\theta_n-1)+1$ and asked for the least $n_0$ such that this is strict for all $n\ge n_0$;
+it was known that $8\le n_0\le53$. We prove $n_0=8$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $Q_n=[-1,1]^n$. For a nondegenerate simplex $S\subset\R^n$ and $\sigma>0$ write $\sigma S$ for the image of $S$
+under the homothety with ratio $\sigma$ centred at the centre of gravity of $S$ (the mean of its vertices). The
+\emph{absorption index} of $S$ is
+\[
+\xi(S)=\min\{\sigma\ge1:\ Q_n\subset\sigma S\},
+\]
+and $\xi_n=\min\{\xi(S):\ S\subset Q_n\}$. All quantities below are invariant under affine maps, so the cube
+$[0,1]^n$ used by Nevskii gives the same numbers. It is known that $n\le\xi_n<n+1$ for every $n$
+\cite{NevskiiSurvey2024}. A simplex $S\subset Q_n$ is called \emph{perfect} if $\xi(S)=\xi_n$ and every vertex of
+$Q_n$ lies on the boundary of $\xi_n S$ \cite[Sec.~2]{NevskiiSurvey2024}.
+
+Previously, the exact value of $\xi_n$ was known only for $n=2$, $n=5$, $n=9$ and for the dimensions
+$n$ such that a Hadamard matrix of order $n+1$ exists, and in all these cases except $n=2$ the value is $\xi_n=n$
+\cite{NevskiiSurvey2024}. The equality $\xi_5=5$ is proved in \cite{NUEstimates2017} and $\xi_9=9$ in \cite{NUPerfect}. Simplices with
+$S\subset Q_n\subset nS$ are known for every odd $n\le11$ \cite{NUInclusions2017}. Nevskii and Ukhalov conjectured that $\xi_n=n$ for every
+odd $n$ \cite{NUPerfect}. A simplex with $\xi(S)=\xi_n$ need not be perfect: in dimension $3$ the regular tetrahedron
+whose vertices are vertices of the cube satisfies $Q_3\subset3S$, but only four vertices of $Q_3$ lie on $\partial(3S)$
+\cite[Sec.~2]{NevskiiSurvey2024}. For a long time perfect simplices were known only for $n=1$ and $n=3$; Nevskii and
+Ukhalov constructed perfect simplices in $\R^5$ \cite{NUEstimates2017,NUPerfect}, and these are the only dimensions with perfect
+simplices recorded in \cite{NevskiiSurvey2024}. Whether perfect simplices exist for odd $n>5$ is asked in \cite{NUPerfect} and again in
+\cite[Sec.~7]{NUSurvey2021}. Our first result gives perfect simplices in every odd dimension.
+
+\begin{theorem}\label{thm:odd}
+For every odd $n\ge1$ there is a simplex $S\subset Q_n$ with rational vertices and centre of gravity $0$ such that
+\[
+Q_n\subset nS\qquad\text{and}\qquad \vertex(Q_n)\subset\partial(nS).
+\]
+Consequently $\xi_n=n$ and $S$ is a perfect simplex. Each facet hyperplane of $S$ cuts off, on the side not containing
+$S$, exactly the fraction $(n-1)/(2(n+1))$ of the volume of $Q_n$; in particular these $n+1$ volumes are equal, so $S$ is equisecting in the sense of
+\cite[Sec.~5]{NUCube2018} (see also \cite{NUInclusions2017} and \cite[Sec.~2]{NevskiiSurvey2024}).
+\end{theorem}
+
+In words: in every odd dimension one can place a simplex inside the cube so that blowing it up $n$ times about its
+centre of gravity just swallows the cube, touching it at every corner, and $n$ is the smallest factor that any
+simplex in the cube can achieve. The idea is to let a binary tree decide the vertices: each internal node of the tree
+is one coordinate, and the leaves below the two children of a node get the values $+1$ and $-1$ in that coordinate.
+The barycentric coordinates of a point can then be read off by walking down the tree, and this makes all the
+extremal values explicit.
+
+Equisection is not automatic: it holds for regular simplices in the cube \cite[Sec.~5]{NUCube2018}, while a simplex
+with $\xi(S)=\xi_n$ need not be equisecting: the conjecture that it must, due to Yu.~V.~Bogomolov, holds for $n=2,3$
+and fails in general \cite{NUInclusions2017}.
+
+\begin{example}\label{ex:n3}
+For $n=3$ take the tree whose root $r$ has two children $a$ and $b$, with leaves $1,2$ below $a$ and $3,4$ below $b$.
+The coordinates of $\R^3$ are indexed by $r,a,b$, and the four vertices are
+\[
+p_1=(1,1,0),\quad p_2=(1,-1,0),\quad p_3=(-1,0,1),\quad p_4=(-1,0,-1).
+\]
+Their barycentric coordinates are
+\[
+\lambda_{1,2}(x)=\tfrac14(1+x_r)\pm\tfrac12x_a,\qquad \lambda_{3,4}(x)=\tfrac14(1-x_r)\pm\tfrac12x_b .
+\]
+On $Q_3$ each of them lies between $-\frac12$ and $1$, so $Q_3\subset3S$, because $3S$ is the set where every
+$\lambda_i\ge-\frac12$. At a vertex of $Q_3$, say $x=(1,-1,1)$, one has $\lambda_2(x)=1$ and $\lambda_4(x)=-\frac12$, so
+$x$ lies on the facet of $3S$ opposite $p_4$. After the affine change $y=(x+1)/2$ and a permutation of the
+coordinates this is the simplex with vertices $(\frac12,0,0)$, $(\frac12,1,0)$, $(0,\frac12,1)$, $(1,\frac12,1)$ in
+$[0,1]^3$; by \cite[Sec.~2]{NevskiiSurvey2024} every perfect simplex in dimension $3$ is similar to it.
+\end{example}
+
+The simplices are described in Section~\ref{sec:tree}. Their vertices are indexed by the leaves of a binary tree with
+$n+1$ leaves, and their coordinates are indexed by its $n$ internal nodes. The same construction for even $n$ gives
+the upper bound $\xi_n\le n+2/(n+2)$ (Proposition~\ref{prop:tree}).
+
+The second result concerns linear interpolation. For nodes $p_1,\dots,p_N\in Q_n$, $N=n+1$, that are affinely
+independent, let $P\colon C(Q_n)\to C(Q_n)$ be the interpolation projector onto affine functions, $Pf=\sum_i
+f(p_i)\lambda_i$, where $\lambda_1,\dots,\lambda_N$ are the barycentric coordinates of the node simplex. Let
+$\theta_n$ be the least operator norm of such a projector, $C(Q_n)$ carrying the uniform norm. Nevskii proved
+\begin{equation}\label{eq:nev}
+\xi_n\le\frac{n+1}{2}\,(\theta_n-1)+1
+\end{equation}
+for every $n$, with equality for $n=1,2,3,7$ \cite{NevskiiLegendre,NevskiiSurvey2024}. The inequality is strict for
+all large $n$, and Nevskii defined $n_0$ as the least natural number such that \eqref{eq:nev} is strict for every
+$n\ge n_0$. Equality at $n=7$ gives $n_0\ge8$. Nevskii proved $n_0\le57$ \cite{Nevskii2009}, and later computations lowered
+this to $n_0\le53$ \cite{NUCube2018}; see \cite[Sec.~4]{NevskiiSurvey2024}. Determining $n_0$ is listed among the open problems of
+\cite{NevskiiLegendre}. In this paper we prove that $n_0=8$.
+
+\begin{theorem}\label{thm:threshold}
+Inequality \eqref{eq:nev} is strict for every $n\ge8$. Hence $n_0=8$.
+\end{theorem}
+
+The proof compares the upper bound for $\xi_n$ from the tree simplices with two lower bounds for $\theta_n$ obtained
+by averaging over sign patterns (Section~\ref{sec:lower}). Only dimension $8$ needs a finer argument. The question of
+the \emph{first} dimension in which \eqref{eq:nev} is strict, conjectured by Nevskii and Ukhalov to be $4$ \cite{NU2016}, is not
+addressed in this paper; neither is the value of $\xi_n$ for even $n\ge4$.
+
+The paper is organised as follows. Section~\ref{sec:prelim} recalls barycentric coordinates and the formulas for
+$\xi(S)$ and $\|P\|$. Section~\ref{sec:tree} builds the tree simplices and proves Theorem~\ref{thm:odd} and the
+even-dimensional bound. Section~\ref{sec:lower} proves the two lower bounds for $\theta_n$, and
+Section~\ref{sec:threshold} combines them with the tree simplices to prove Theorem~\ref{thm:threshold}. The symbols
+used in the paper are listed in Appendix~\ref{app:symbols}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Let $S$ be a nondegenerate simplex with vertices $p_1,\dots,p_N$, $N=n+1$, and barycentric coordinates
+$\lambda_i(x)=h_i+\sum_{j=1}^n a_{ij}x_j$. Thus $\sum_i\lambda_i\equiv1$, $\lambda_i(p_k)=\delta_{ik}$, and
+\begin{equation}\label{eq:bary}
+\sum_i h_i=1,\qquad \sum_i a_{ij}=0,\qquad \sum_i p_{ij}a_{ik}=\delta_{jk},\qquad \sum_i h_ip_i=0,
+\end{equation}
+the last because $\sum_i\lambda_i(0)p_i=0$. The homothetic copy $\sigma S$ is $\{x:\lambda_i(x)\ge(1-\sigma)/N\ \text{for
+all } i\}$, so
+\begin{equation}\label{eq:xi}
+\xi(S)=1+N\,c(S),\qquad c(S)=\max_i\max_{x\in Q_n}\bigl(-\lambda_i(x)\bigr),
+\end{equation}
+whenever $Q_n\not\subset S$ (the case $n\ge2$; see \cite{NevskiiSurvey2024}). Since $\lambda_i$ is affine,
+$\max_{x\in Q_n}\lambda_i(x)=h_i+\|a_i\|_1$ and $\min_{x\in Q_n}\lambda_i(x)=h_i-\|a_i\|_1$, where $a_i=(a_{i1},\dots,
+a_{in})$ and $\|\cdot\|_1$ is the $\ell_1$ norm. A point $x\in nS$ lies on $\partial(nS)$ if and only if
+$\lambda_i(x)=(1-n)/N$ for some $i$.
+
+For the interpolation projector with nodes $p_i\in Q_n$, the norm is
+\begin{equation}\label{eq:norm}
+\|P\|=\max_{x\in Q_n}\sum_i|\lambda_i(x)|=\max_{z\in\{-1,1\}^N}\Bigl(|h\cdot z|+\sum_{j=1}^n|a^j\cdot z|\Bigr),
+\end{equation}
+where $h=(h_1,\dots,h_N)$ and $a^j=(a_{1j},\dots,a_{Nj})$ is the $j$th column. The first expression is standard
+\cite{NevskiiSurvey2024}. For the second, a continuous $f$ with $\|f\|\le1$ may take any prescribed signs at the
+finitely many nodes, so $\|P\|=\max_z\max_x|\sum_iz_i\lambda_i(x)|=\max_z\max_x|h\cdot z+\sum_jx_j\,a^j\cdot z|$, and
+the maximum of the modulus of an affine function over $Q_n$ is the modulus of its constant term plus the $\ell_1$ norm
+of its linear part.
+
+Two simple consequences will be used. Since $\sum_i p_{ij}a_{ij}=1$ and $|p_{ij}|\le1$,
+\begin{equation}\label{eq:col}
+s_j:=\|a^j\|_1\ge1\qquad(j=1,\dots,n).
+\end{equation}
+If $x\in Q_n$ and $\lambda_i(x)=-c(S)$, then $\sum_k|\lambda_k(x)|=1+2\sum_k\max(-\lambda_k(x),0)\ge1+2c(S)$, so by
+\eqref{eq:xi}
+\begin{equation}\label{eq:onesign}
+\|P\|\ge1+2c(S)=1+\tfrac{2}{N}\bigl(\xi(S)-1\bigr).
+\end{equation}
+Inequality \eqref{eq:nev} is the case of \eqref{eq:onesign} for an optimal projector, combined with $\xi_n\le\xi(S)$.
+
+\section{Tree simplices}\label{sec:tree}
+
+Let $N\ge2$ and let $T$ be a rooted full binary tree with $N$ leaves (every internal node has exactly two children).
+Write $L=\lfloor N/2\rfloor$ and $d=\lceil N/2\rceil$, and assume that the two subtrees of the root have $L$ and $d$
+leaves; the subtrees themselves are arbitrary full binary trees. The tree has $n=N-1$ internal nodes, and we use them
+to index the coordinates of $\R^n$.
+
+Assign to each leaf of the first root subtree the mass $1/(2L)$ and to each leaf of the second the mass $1/(2d)$; call
+the mass of leaf $i$ $h_i$, and for a node $v$ let $w(v)$ be the total mass of the leaves below $v$. Thus $\sum_ih_i=1$
+and $w(v)\le1/2$ for every node other than the root. For an internal node $v$ with children $v_-$ and $v_+$ put
+\[
+t_v=\frac{w(v_+)-w(v_-)}{1-w(v)}\quad(v\ne\text{root}),\qquad t_{\mathrm{root}}=0.
+\]
+Since $w(v_-)+w(v_+)=w(v)\le1/2$ for $v\ne$ root, we have $|t_v|\le1$. Define the point $p_i\in\R^n$ for each leaf $i$
+by
+\[
+(p_i)_v=\begin{cases}+1,& i \text{ lies below } v_-,\\ -1,& i \text{ lies below } v_+,\\ t_v,& i\text{ does not lie
+below } v.\end{cases}
+\]
+At the root every leaf lies below one of the two children. All $p_i$ lie in $Q_n$, and for every internal node $v$,
+\[
+\sum_i h_i(p_i)_v=w(v_-)-w(v_+)+t_v\bigl(1-w(v)\bigr)=0 .
+\]
+
+\begin{lemma}\label{lem:recursion}
+The points $p_1,\dots,p_N$ are affinely independent, and the simplex $S_T$ they span has $\lambda_i(0)=h_i$. For
+$x\in\R^n$ the barycentric coordinates are obtained as follows: put $W(\text{root})=1$ and, for an internal node $v$
+with children $v_\pm$,
+\begin{equation}\label{eq:rec}
+W(v_-)=\tfrac12\bigl[(1+t_v)W(v)+x_v-t_v\bigr],\qquad W(v_+)=\tfrac12\bigl[(1-t_v)W(v)-x_v+t_v\bigr];
+\end{equation}
+then $\lambda_i(x)=W(i)$ for every leaf $i$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu_1,\dots,\mu_N$ be real numbers with $\sum_i\mu_i=1$, let $x=\sum_i\mu_ip_i$, and for a node $v$ let $M(v)$ be the
+sum of $\mu_i$ over the leaves below $v$. The definition of $p_i$ gives, for each internal node $v$,
+\[
+x_v=M(v_-)-M(v_+)+t_v\bigl(1-M(v)\bigr),\qquad M(v_-)+M(v_+)=M(v).
+\]
+Solving these two equations for $M(v_\pm)$ gives \eqref{eq:rec} with $M$ in place of $W$, and $M(\text{root})=1$. Hence
+the weights $\mu_i$ are determined by $x$ through \eqref{eq:rec}. Conversely, for any $x$ the numbers $W$ defined by
+\eqref{eq:rec} satisfy $W(v_-)+W(v_+)=W(v)$, so $\sum_iW(i)=1$, and the two displayed equations show
+$\sum_iW(i)p_i=x$. Thus every $x$ has exactly one representation as an affine combination of the $p_i$, which proves
+affine independence and $\lambda_i(x)=W(i)$. Finally $\sum_ih_ip_i=0$ and $\sum_ih_i=1$ give $\lambda_i(0)=h_i$.
+\end{proof}
+
+\begin{proposition}\label{prop:tree}
+For every leaf $i$, $\max_{Q_n}\lambda_i=1$ and $\min_{Q_n}\lambda_i=2h_i-1$. Consequently
+\[
+\xi(S_T)=N+1-\frac{N}{d}=\begin{cases}n,& n \text{ odd},\\ n+\dfrac{2}{n+2},& n\text{ even},\end{cases}
+\]
+and $\xi_n\le n+2/(n+2)$ for every even $n$.
+\end{proposition}
+
+\begin{proof}
+Let $x\in Q_n$. If $W(v)\le1$ and $|x_v|\le1$, then \eqref{eq:rec} and $1\pm t_v\ge0$ give $W(v_\pm)\le\frac12[(1\pm
+t_v)+1\mp t_v]=1$. Starting from $W(\text{root})=1$ we get $\lambda_i(x)\le1$ on $Q_n$, and $\lambda_i(p_i)=1$, so the
+maximum is $1$. Since $\lambda_i$ is affine and $\lambda_i(0)=h_i$, we have $\lambda_i(-x)=2h_i-\lambda_i(x)$, and
+$Q_n=-Q_n$; hence the minimum is $2h_i-1$. Now \eqref{eq:xi} gives
+$\xi(S_T)=1+N\max_i(1-2h_i)=1+N(1-1/d)$, because the smallest mass is $1/(2d)$.
+\end{proof}
+
+For even $n$ this improves the bound $\xi_n\le(n^2-3)/(n-1)$ of \cite{NevskiiSurvey2024} for every even $n\ge6$ and
+gives the same value $13/3$ at $n=4$. For $n=4$, $6$ and $8$ better bounds are known: $\xi_4\le(19+5\sqrt{13})/9$ and
+$\xi_6<6.0166$ \cite{NevskiiSurvey2024}, and $\xi_8\le225/28$ (Section~\ref{sec:threshold}). At $n=10$ the
+proposition gives $\xi_{10}\le61/6<10.167$, below the bound $\xi_{10}<10.2342$ of Fedulov and Ukhalov
+\cite{FedulovUkhalov}. More generally, Tables~1--4 of \cite{NUSurvey2021} (see also \cite{NUAbsorption2018}) list numerical upper bounds for
+$n\le118$, obtained from simplices of maximum volume; for every even $n$ with $10\le n\le118$ listed there, the
+bound $n+2/(n+2)$ is smaller, by at least $0.067$ (the margin at $n=10$). For odd $n$ in this range without a Hadamard matrix of order
+$n+1$ the tables give bounds above $n$, for instance $\xi_{13}\le529/39<13.57$; Theorem~\ref{thm:odd} replaces them
+by $\xi_n=n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}]
+Let $n$ be odd, so $N=n+1$ is even, $L=d=N/2$, and every leaf has mass $h_i=1/N$. The vertices of $S=S_T$ are
+rational, $S\subset Q_n$, and its centre of gravity is $\frac1N\sum_ip_i=\sum_ih_ip_i=0$. By
+Proposition~\ref{prop:tree}, $\lambda_i\ge2/N-1=(1-n)/N$ on $Q_n$ for every $i$, that is, $Q_n\subset nS$, and
+$\xi(S)=n$. Since $\xi_n\ge n$ \cite{NevskiiSurvey2024}, $\xi_n=n$.
+
+Let $x$ be a vertex of $Q_n$. Follow a path from the root: at an internal node $v$ with $W(v)=1$, go to $v_-$ if
+$x_v=1$ and to $v_+$ if $x_v=-1$. By \eqref{eq:rec} the chosen child again has $W=1$. The path ends at a leaf $i$ with
+$\lambda_i(x)=1$, and then $\lambda_i(-x)=2/N-1=(1-n)/N$. As $x$ runs over the vertices of $Q_n$ so does $-x$, so
+every vertex of $Q_n$ lies on $\partial(nS)$. Hence $S$ is perfect.
+
+For the volume statement fix a leaf $i$, let $v$ be its parent, and let $\omega$ be the sign with $i$ below
+$v_\omega$. By \eqref{eq:rec}, $\lambda_i(x)=\frac12[(1-\omega t_v)W(v)+\omega(t_v-x_v)]$, so
+\[
+\lambda_i(x)=\tfrac1N-\tfrac{\omega}{2}x_v+r(x),
+\]
+where $r$ is linear and depends only on the coordinates of the proper ancestors of $v$; in particular $r$ does not
+involve $x_v$. (We used $\lambda_i(0)=1/N$ to identify the constant term.) Since $\max_{Q_n}\lambda_i=1$, the
+coefficients of $r$ have absolute values summing to $1-1/N-1/2=1/2-1/N$, so $|1/N+r(x)|\le1/2$ on $Q_n$. Fix all
+coordinates except $x_v$ and put $c=1/N+r$. The set of $x_v\in[-1,1]$ with $c-\frac{\omega}{2}x_v<0$ has length
+$1-2c$, that is, relative length $\frac12-c$. Integrating over the other coordinates, where $r$ has mean zero, the
+fraction of $Q_n$ on which $\lambda_i<0$ is $\frac12-\frac1N=\frac{n-1}{2(n+1)}$.
+\end{proof}
+
+\begin{remark}
+In dimension $7$ with the balanced tree on eight leaves, every $t_v$ vanishes and each vertex has three coordinates
+$\pm1$ along its root path and zeros elsewhere. When $N$ is not a power of two, some $t_v$ are nonzero; for $n=5$ and
+the tree with root subtrees $\{1,\{2,3\}\}$ and $\{4,\{5,6\}\}$ one gets $t_v=1/3$ at the two children of the root
+and $t_v=0$ at the two lowest internal nodes. The
+supplementary script \texttt{simplex\_checks.py} builds $S_T$ for $2\le n\le21$ in exact rational arithmetic,
+inverts the vertex matrix, confirms the values in Proposition~\ref{prop:tree}, and for odd $n\le13$ checks at every
+vertex of $Q_n$ that the smallest barycentric coordinate equals $(1-n)/(n+1)$.
+\end{remark}
+
+\section{Lower bounds for the interpolation norm}\label{sec:lower}
+
+To prove Theorem~\ref{thm:threshold} we need lower bounds for $\theta_n$ that beat the upper bounds for $\xi_n$
+from Proposition~\ref{prop:tree}. Both bounds in this section come from the same observation: the norm
+\eqref{eq:norm} is a maximum over sign vectors, so it is at least the average over any family of sign vectors, and
+averages of $|b\cdot z|$ can be bounded below by symmetrizing $b$.
+
+Let $\varepsilon_1,\dots,\varepsilon_N$ be independent uniform random signs and put
+\[
+R_N=\E|\varepsilon_1+\dots+\varepsilon_N| .
+\]
+
+\begin{lemma}\label{lem:RN}
+$R_N=N\,2^{1-N}\binom{N-1}{\lfloor (N-1)/2\rfloor}$, the sequence $R_N$ is nondecreasing, and every interpolation
+projector with $N=n+1$ nodes in $Q_n$ satisfies $\|P\|\ge R_N$. Hence $\theta_n\ge R_{n+1}$.
+\end{lemma}
+
+\begin{proof}
+Write $\Sigma=\varepsilon_1+\dots+\varepsilon_N$ and let $\operatorname{sgn}0=0$. By symmetry,
+$R_N=\E[\Sigma\operatorname{sgn}\Sigma]=N\,\E[\varepsilon_N\operatorname{sgn}\Sigma]$. Condition on
+$\Sigma'=\varepsilon_1+\dots+\varepsilon_{N-1}$: the conditional expectation of $\varepsilon_N\operatorname{sgn}\Sigma$
+is $1$ if $\Sigma'=0$, $\frac12$ if $\Sigma'=\pm1$, and $0$ otherwise. If $N$ is odd, $\Sigma'=0$ has probability
+$2^{1-N}\binom{N-1}{(N-1)/2}$; if $N$ is even, $\Sigma'=\pm1$ has probability $2\cdot2^{1-N}\binom{N-1}{N/2}$. This gives
+the formula in both cases. Monotonicity follows from Jensen's inequality,
+$\E|\Sigma+\varepsilon_{N+1}|\ge\E|\Sigma|$, since $\varepsilon_{N+1}$ is independent of $\Sigma$ with mean zero.
+
+For the bound, let $b=(b_0,b_1,\dots,b_n)\in\R^N$. Since the $\varepsilon_k$ are exchangeable and symmetric,
+$\E|b\cdot\varepsilon|=\E|\sum_k|b_{\pi(k)}|\varepsilon_k|$ for every permutation $\pi$; averaging over $\pi$ and using
+convexity of $u\mapsto\E|u\cdot\varepsilon|$,
+\[
+\E|b\cdot\varepsilon|\ge\E\Bigl|\sum_k\tfrac{\|b\|_1}{N}\varepsilon_k\Bigr|=\frac{\|b\|_1}{N}R_N .
+\]
+Take $b=(h_i,a_{i1},\dots,a_{in})$. Then $\|b\|_1\ge h_i+\sum_j|a_{ij}||p_{ij}|\ge\lambda_i(p_i)=1$. If $x$ is a
+uniformly random vertex of $Q_n$, then $|\lambda_i(x)|=|h_i+a_i\cdot x|$ has the same distribution as $|b\cdot
+\varepsilon|$, because multiplying all of $(\varepsilon_0,x)$ by $\varepsilon_0$ does not change the modulus. By
+\eqref{eq:norm}, $\|P\|\ge\E\sum_i|\lambda_i(x)|\ge N\cdot R_N/N=R_N$.
+\end{proof}
+
+\begin{remark}\label{rem:grunbaum}
+The bound of Lemma~\ref{lem:RN} is a special case of a classical fact. On $Q_n$ with the maximum norm, the affine
+function $h+a\cdot x$ has norm $|h|+\|a\|_1$, so the space of affine functions is isometric to $\ell_1^N$, and an
+interpolation projector is a projection of $C(Q_n)$ onto it. For a subspace of a space $C(K)$ the relative and the
+absolute projection constants coincide, so $\|P\|$ is at least the projection constant
+$\lambda(\ell_1^N)$, which was computed by Gr\"unbaum \cite{Grunbaum} and Rutovitz \cite{Rutovitz}; in the real case
+$\lambda(\ell_1^N)=\frac2{\sqrt\pi}\Gamma(\frac{N+2}2)/\Gamma(\frac{N+1}2)$ for odd $N$ and $\lambda(\ell_1^N)=
+\lambda(\ell_1^{N-1})$ for even $N$ (see \cite[eqs.~(7), (8)]{DefantProj}), and this equals $R_N$. We have kept the
+short proof above because the averaging in it is the model for Lemma~\ref{lem:B}, which is the bound needed in
+dimensions $8$ and $9$.
+\end{remark}
+
+For large $N$, $R_N\sim\sqrt{2N/\pi}$. The second lower bound averages over sign vectors with a fixed number of
+negative entries. For integers $N\ge1$, $0\le k\le N$ and $m,l\ge1$ with $m+l\le N$ put
+\begin{equation}\label{eq:B}
+B(N,k;m,l)=\binom Nk^{-1}\sum_{u,v}\binom mu\binom lv\binom{N-m-l}{k-u-v}\Bigl|\frac um-\frac vl\Bigr| ,
+\end{equation}
+binomial coefficients with arguments out of range being zero.
+
+\begin{lemma}\label{lem:B}
+Let $z$ be uniformly distributed on the vectors in $\{-1,1\}^N$ with exactly $k$ entries equal to $-1$.
+\begin{enumerate}
+\item For every $h\in\R^N$ with $\sum_ih_i=1$, $\E|h\cdot z|\ge|1-2k/N|$.
+\item Let $a\in\R^N$ with $\sum_ia_i=0$ and $\|a\|_1=s>0$. Let $I_+$ and $I_-$ be disjoint sets of indices with $|I_+|=m$,
+$|I_-|=l$, such that $a_i\ge0$ on $I_+$, $a_i\le0$ on $I_-$, and $a_i=0$ outside $I_+\cup I_-$. Then
+$\E|a\cdot z|\ge s\,B(N,k;m,l)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\E|h\cdot z|\ge|\E\,h\cdot z|=|\sum_ih_i(1-2k/N)|$. (2) The distribution of $z$ is invariant under permutations
+of the indices, in particular under those preserving $I_+$ and $I_-$. Averaging $a$ over these permutations and using
+convexity, $\E|a\cdot z|\ge\E|\bar a\cdot z|$, where $\bar a$ equals $s/(2m)$ on $I_+$, $-s/(2l)$ on $I_-$ and $0$
+elsewhere (the positive and the negative entries of $a$ each sum to $s/2$ in modulus). If $z$ has $u$ negative
+entries in $I_+$ and $v$ in $I_-$, then $\bar a\cdot z=\frac s2\bigl[(1-\frac{2u}m)-(1-\frac{2v}l)\bigr]=
+s\bigl(\frac vl-\frac um\bigr)$, and counting the $k$-sets gives $\E|\bar a\cdot z|=sB(N,k;m,l)$.
+\end{proof}
+
+\section{The strictness threshold}\label{sec:threshold}
+
+The proof splits by dimension. For $n\ge10$ the bound $\theta_n\ge R_{n+1}$ of Lemma~\ref{lem:RN} is already
+large enough. For $n=9$ we average over sign vectors with three entries $-1$ (Lemma~\ref{lem:B}). For $n=8$ that
+average alone is not enough, and we show in addition that a projector of near-optimal norm has a column with a very
+small entry, which can be removed at small cost. The upper bound in dimension $8$ comes from an explicit simplex built
+from a triangle and two tetrahedra.
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+By \eqref{eq:nev} it suffices, for each $n\ge8$, to find numbers $\theta^-\le\theta_n$ and $\xi^+\ge\xi_n$ with
+$1+\frac N2(\theta^--1)>\xi^+$. The constants below are recomputed in exact arithmetic by the supplementary
+script \texttt{check\_constants.py}; the eight-dimensional simplex used for the upper bound is checked by
+\texttt{simplex\_checks.py}.
+
+\emph{Dimensions $n\ge14$.} By Lemma~\ref{lem:RN}, $\theta_n\ge R_N\ge R_{15}=6435/2048>3$, so
+$1+\frac N2(\theta_n-1)>1+N=n+2$, while $\xi_n<n+1$.
+
+\emph{Dimensions $10\le n\le13$.} Here $R_{11}=R_{12}=693/256$ and $R_{13}=R_{14}=3003/1024$, and with $\xi^+$ from
+Proposition~\ref{prop:tree} the differences $1+\frac N2(R_N-1)-\xi^+$ equal $341/1536$, $31/128$, $20345/14336$ and
+$1565/1024$ for $n=10,11,12,13$.
+
+\emph{Dimension $9$.} Here $\xi_9=9$ by Theorem~\ref{thm:odd}, and $R_{10}=315/128$ is too small, so we use
+Lemma~\ref{lem:B} with $N=10$, $k=3$. Let $P$ be any interpolation projector. Each column $a^j$ has zero sum, and by
+\eqref{eq:col} its modulus sum is $s_j\ge1$; put its positive entries and some of its zero entries into $I_+$ and its
+negative entries and the remaining zeros into $I_-$, so that $|I_+|+|I_-|=10$ and both sets are nonempty. By
+\eqref{eq:norm}, the maximum of $|h\cdot z|+\sum_j|a^j\cdot z|$ is at least its mean, so
+\[
+\|P\|\ge\tfrac25+9\min_{1\le m\le9}B(10,3;m,10-m).
+\]
+The nine values of $\frac25+9B(10,3;m,10-m)$ are $\frac{23}5,\frac{71}{20},\frac{53}{20},\frac{53}{20},\frac{14}5$
+and their mirror images, so $\theta_9\ge53/20$ and $1+5(\frac{53}{20}-1)-9=\frac14$.
+
+\emph{Dimension $8$.} We show $\theta_8\ge277/108$. Let $P$ be an interpolation projector with nodes $p_i$ in $Q_8$,
+node simplex $S$, $N=9$, $c=c(S)$ and $e=\xi(S)-8=9c-7$; then $e\ge0$ since $\xi(S)\ge\xi_8\ge8$. If $e\ge1/24$, then
+\eqref{eq:onesign} gives $\|P\|\ge1+\frac29(7+\frac1{24})=\frac{277}{108}$. Assume $0\le e<1/24$.
+
+Since $\min_{Q}\lambda_i=h_i-\|a_i\|_1\ge-c$, we have $\|a_i\|_1\le h_i+c$, and summing,
+$\sum_js_j=\sum_i\|a_i\|_1\le1+9c=8+e$. With $\delta_j=s_j-1\ge0$ this gives $\sum_j\delta_j\le e$. Next,
+$1=\lambda_i(p_i)\le h_i+\|a_i\|_1\le2h_i+c$, so $h_i=\frac{2-e}{18}+d_i$ with $d_i\ge0$, and $\sum_id_i=e/2$ because
+$\sum_ih_i=1$. From $\sum_ih_ip_i=0$,
+\[
+\Bigl|\frac{2-e}{18}\sum_ip_{ij}\Bigr|=\Bigl|\sum_id_ip_{ij}\Bigr|\le\frac e2,\qquad\text{so}\qquad
+\Bigl|\sum_ip_{ij}\Bigr|\le\frac{9e}{2-e}<\frac9{47}.
+\]
+Round each $p_{ij}$ to a sign $\sigma_i\in\{\pm1\}$ with $\sigma_ip_{ij}=|p_{ij}|$. The sum of nine signs is odd, so
+$1\le|\sum_i\sigma_i|\le|\sum_ip_{ij}|+\sum_i(1-|p_{ij}|)$, hence
+\[
+\sum_i(1-|p_{ij}|)\ge1-\frac9{47}=\frac{38}{47}.
+\]
+By \eqref{eq:bary}, $\delta_j=\sum_i(|a_{ij}|-p_{ij}a_{ij})\ge\sum_i(1-|p_{ij}|)|a_{ij}|$, and the weights
+$1-|p_{ij}|$ sum to at least $38/47$, so the smallest modulus $\tau_j$ of an entry of the column $a^j$ satisfies
+$\tau_j\le\frac{47}{38}\delta_j$. If $\tau_j>0$, move this entry onto another entry of the same sign
+in the same column: the column keeps zero sum and modulus sum $s_j$ and acquires a zero entry. A recipient exists
+because the entries of that sign have modulus sum $s_j/2\ge1/2>\tau_j$; indeed $\tau_j\le\frac{47}{38}\cdot\frac1{24}=
+\frac{47}{912}$. Call the new column $\tilde a^j$.
+
+Let $z$ be uniform on the sign vectors in $\{-1,1\}^9$ with exactly three negative entries. Moving the mass $\tau_j$
+from index $i$ to index $i'$ changes $a\cdot z$ by $\tau_j(z_{i'}-z_i)$, and $\E|z_{i'}-z_i|=2\cdot2\cdot\frac{3\cdot6}
+{9\cdot8}=1$, so $\E|a^j\cdot z|\ge\E|\tilde a^j\cdot z|-\tau_j$. In $\tilde a^j$ keep one zero entry outside
+$I_+\cup I_-$ and distribute the other eight entries as in dimension $9$, so $|I_+|+|I_-|=8$. By
+Lemma~\ref{lem:B} and \eqref{eq:norm},
+\[
+\|P\|\ge\frac13+\sum_{j=1}^8\Bigl(s_j\min_{1\le m\le7}B(9,3;m,8-m)-\tau_j\Bigr)
+\ge\frac13+8\min_mB(9,3;m,8-m)-\sum_j\tau_j .
+\]
+The values of $\frac13+8B(9,3;m,8-m)$ for $m=1,\dots,7$ are $\frac{13}3,\frac{67}{21},\frac{55}{21},\frac{55}{21},
+\frac{55}{21},\frac{67}{21},\frac{13}3$, and $\sum_j\tau_j\le\frac{47}{38}e<\frac{47}{912}$. Therefore
+\[
+\|P\|>\frac{55}{21}-\frac{47}{912}=\frac{16391}{6384}>\frac{277}{108}.
+\]
+In both cases $\|P\|\ge277/108$, so $\theta_8\ge277/108$.
+
+For the upper bound take the product $[0,1]^2\times[-1,1]^3\times[-1,1]^3$, which is affinely equivalent to $Q_8$.
+In the square take the triangle with vertices $v_0=(0,0)$, $v_1=(1,\frac18)$, $v_2=(\frac18,1)$; its barycentric
+coordinates $\alpha_0=1-\frac89(x+y)$, $\alpha_1=\frac{64}{63}(x-\frac y8)$, $\alpha_2=\frac{64}{63}(y-\frac x8)$ have
+minima $-\frac79$, $-\frac8{63}$, $-\frac8{63}$ on $[0,1]^2$. In each factor $[-1,1]^3$ take the regular tetrahedron
+with vertices $u_1,\dots,u_4$, the four sign vectors with an even number of entries $-1$; its barycentric coordinates
+$\beta_k(y)=\frac14(1+u_k\cdot y)$ have minimum $-\frac12$. The nine points
+\[
+(v_0,0,0),\qquad(v_1,u_k,0),\qquad(v_2,0,u_k)\qquad(k=1,\dots,4)
+\]
+lie in the product and are affinely independent, with barycentric coordinates $\alpha_0(x,y)$ for the first point
+and $\beta_k(y')-\frac14(1-\alpha_1(x,y))$, $\beta_k(y'')-\frac14(1-\alpha_2(x,y))$ for the others, where $(x,y,y',y'')$
+are the coordinates in the four factors (these nine affine functions sum to one, and each equals $1$ at its own point and $0$ at the
+other eight). The minima over the product are $-\frac79$ for the first and, since the factors vary independently,
+$-\frac12-\frac14(1+\frac8{63})=-\frac{197}{252}$ for the other eight. By \eqref{eq:xi},
+$\xi_8\le1+9\cdot\frac{197}{252}=\frac{225}{28}$. Finally
+\[
+1+\frac92\Bigl(\frac{277}{108}-1\Bigr)-\frac{225}{28}=\frac1{168}>0 .
+\]
+The bound $\xi_8\le\frac{225}{28}<8.036$ improves the bound $\xi_8<8.1355$ that Fedulov and Ukhalov found by
+numerical minimization \cite{FedulovUkhalov}; see also \cite{NUSurvey2021}.
+
+\emph{Dimension $7$.} It is known that $\theta_7=5/2$ \cite{NevskiiSurvey2024,NevskiiLegendre} and $\xi_7=7$ by Theorem~\ref{thm:odd}, so
+$1+4(\frac52-1)=7=\xi_7$ and \eqref{eq:nev} is an equality. We have shown that \eqref{eq:nev} is strict for
+every $n\ge8$ and is an equality for $n=7$, so $n_0=8$.
+\end{proof}
+
+\begin{remark}
+In dimension $8$ the bound of Lemma~\ref{lem:RN} gives only $R_9=315/128$, and the bound
+$\theta_n\ge3-\frac4{n+1}$ of \cite{NevskiiSurvey2024} gives $23/9$; both are below the value $\frac{323}{126}$ that
+$\xi^+=\frac{225}{28}$ requires. The argument above uses that a near-optimal node simplex has almost equal masses
+$h_i$ and therefore a column with a small entry.
+\end{remark}
+
+\section{Concluding remarks}
+
+For odd $n$ the tree simplices give $\xi_n=n$ and perfect simplices in every dimension; the Hadamard simplices
+\cite{NevskiiSurvey2024} cover only the dimensions $n$ with a Hadamard matrix of order $n+1$, all of which are odd.
+For even $n\ge4$ the value of $\xi_n$ remains open; the tree simplices give $\xi_n\le n+2/(n+2)$. This is the best bound we know for even $n\ge10$; for
+$n=4$, $6$, $8$ smaller bounds are known (Section~\ref{sec:tree}). Whether $\xi_n=n$ for some even $n$ is still unknown. For the inequality \eqref{eq:nev},
+the threshold beyond which it is always strict is $n_0=8$, while the first dimension in which it is strict is not
+determined here.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 a Codex agent (OpenAI), working on problems around the inequality \eqref{eq:nev}, proposed the
+tree simplices of Section~\ref{sec:tree}, the lower bounds of Section~\ref{sec:lower} and the argument of
+Section~\ref{sec:threshold}, with exact-arithmetic checks. Claude Opus~5.5 (Anthropic), working in Claude Code, checked
+these arguments, wrote the proofs in the form given here, Theorem~\ref{thm:odd} and its consequences for perfect
+simplices, the supplementary scripts and the paper. A second Claude agent refereed the manuscript and re-derived its
+constants with its own programs. The author directed the work and is responsible for the content of the paper and for
+decisions concerning its dissemination.
+
+The results rest on the work of others. The absorption index, the interpolation norm, the inequality \eqref{eq:nev}
+and the questions answered here are due to Nevskii and Ukhalov \cite{Nevskii2009,NUPerfect,NUSurvey2021}. The lower
+bound for the interpolation norm uses the projection constant of $\ell_1^N$ computed by Gr\"unbaum \cite{Grunbaum} and
+Rutovitz \cite{Rutovitz}.
+
+\section*{Data availability}
+The three supplementary scripts, \texttt{simplex\_checks.py}, \texttt{check\_constants.py} and
+\texttt{n8\_step\_test.py}, use only the Python
+standard library and exact rational arithmetic; they are deposited with this paper as supplementary files.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\noindent\begin{tabular}{@{}p{0.22\textwidth}p{0.56\textwidth}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Where defined\\
+\midrule
+$Q_n$ & the cube $[-1,1]^n$ & Section~\ref{sec:intro}\\
+$N$ & $n+1$, the number of vertices of a simplex in $\R^n$ & Section~\ref{sec:intro}\\
+$C(Q_n)$ & continuous functions on $Q_n$ with the maximum norm & Section~\ref{sec:intro}\\
+$\sigma S$ & homothetic copy of $S$ with ratio $\sigma$ and centre at the centre of gravity of $S$ & Section~\ref{sec:intro}\\
+$\xi(S)$, $\xi_n$ & absorption index of $S$; its minimum over simplices $S\subset Q_n$ & Section~\ref{sec:intro}, \eqref{eq:xi}\\
+$P$, $\theta_n$ & linear interpolation projector with nodes in $Q_n$; least norm of such a projector & Section~\ref{sec:intro}, \eqref{eq:norm}\\
+$n_0$ & least $n$ such that \eqref{eq:nev} is strict in every dimension from $n$ on & Section~\ref{sec:intro}\\
+$\lambda_i=h_i+a_i\cdot x$ & barycentric coordinates of a simplex with vertices $p_i$ & \eqref{eq:bary}\\
+$a^j$, $s_j$ & $j$th column $(a_{1j},\dots,a_{Nj})$ and its $\ell_1$ norm & \eqref{eq:col}\\
+$c(S)$ & $\max_i\max_{Q_n}(-\lambda_i)$, so that $\xi(S)=1+Nc(S)$ & \eqref{eq:xi}\\
+$T$, $S_T$ & full binary tree with $N$ leaves; the tree simplex built on it & Section~\ref{sec:tree}\\
+$L$, $d$ & $\lfloor N/2\rfloor$, $\lceil N/2\rceil$, the leaf counts of the two root subtrees & Section~\ref{sec:tree}\\
+$h_i$, $w(v)$ & mass of leaf $i$; total mass below node $v$ & Section~\ref{sec:tree}\\
+$t_v$ & value of coordinate $v$ at the vertices not below $v$ & Section~\ref{sec:tree}\\
+$\mu_i$, $M(v)$ & barycentric coordinates of a point; their sum over the leaves below $v$ & Lemma~\ref{lem:recursion}\\
+$W(v)$ & sum of barycentric coordinates over the leaves below $v$, given by \eqref{eq:rec} & Lemma~\ref{lem:recursion}\\
+$\varepsilon$, $\E$ & vector of independent uniform signs; expectation & Section~\ref{sec:lower}\\
+$R_N$ & $\E|\varepsilon_1+\dots+\varepsilon_N|$ & Lemma~\ref{lem:RN}\\
+$b$ & a vector in $\R^N$ & Lemma~\ref{lem:RN}\\
+$B(N,k;m,l)$ & the average \eqref{eq:B} & \eqref{eq:B}\\
+$e$, $\delta_j$, $\tau_j$ & $\xi(S)-8$; $s_j-1$; the small entry moved in column $j$ (dimension $8$) & Section~\ref{sec:threshold}\\
+\bottomrule
+\end{tabular}
+
+\begin{thebibliography}{10}
+
+\bibitem{DefantProj}
+A.~Defant, D.~Galicer, M.~Mansilla, M.~Masty{\l}o and S.~Muro, Projection constants for spaces of multivariate
+polynomials, preprint (2022), \href{https://arxiv.org/abs/2208.06467}{arXiv:2208.06467}.
+
+\bibitem{FedulovUkhalov}
+D.~D.~Fedulov and A.~Yu.~Ukhalov, Estimates of minimal absorption index of an $n$-dimensional simplex, in:
+\emph{Sovremennye Problemy Matematiki i Informatiki}, vyp.~19, P.~G.~Demidov Yaroslavl State University, Yaroslavl,
+2019, 53--59 (in Russian).
+
+\bibitem{Grunbaum}
+B.~Gr\"unbaum, Projection constants, \emph{Trans. Amer. Math. Soc.} \textbf{95} (1960), 451--465.
+
+\bibitem{Nevskii2009}
+M.~V.~Nevskii, On a certain relation for the minimal norm of an interpolational projection, \emph{Model. Anal.
+Inform. Sist.} \textbf{16} (2009), no.~1, 24--43 (in Russian).
+
+\bibitem{NevskiiLegendre}
+M.~Nevskii, Optimal Lagrange interpolation projectors and Legendre polynomials, \emph{Modeling and Analysis of
+Information Systems} \textbf{31} (2024), no.~3, 316--337 (in Russian); English version
+\href{https://arxiv.org/abs/2405.01254}{arXiv:2405.01254}.
+
+\bibitem{NevskiiSurvey2024}
+M.~Nevskii, Geometric estimates in linear interpolation on a cube and a ball, preprint (2024),
+\href{https://arxiv.org/abs/2402.11611}{arXiv:2402.11611}.
+
+\bibitem{NUPerfect}
+M.~Nevskii and A.~Ukhalov, Perfect simplices in $\R^5$, \emph{Beitr. Algebra Geom.} \textbf{59} (2018), no.~3, 501--521;
+\href{https://arxiv.org/abs/1709.06068}{arXiv:1709.06068}.
+
+\bibitem{NU2016}
+M.~V.~Nevskii and A.~Yu.~Ukhalov, On numerical characteristics of a simplex and their estimates, \emph{Model. Anal.
+Inform. Sist.} \textbf{23} (2016), no.~5, 602--618 (in Russian); English transl.: \emph{Aut. Control Comp. Sci.}
+\textbf{51} (2017), no.~7, 757--769.
+
+\bibitem{NUEstimates2017}
+M.~V.~Nevskii and A.~Yu.~Ukhalov, New estimates of numerical values related to a simplex, \emph{Model. Anal.
+Inform. Sist.} \textbf{24} (2017), no.~1, 94--110.
+
+\bibitem{NUInclusions2017}
+M.~V.~Nevskii and A.~Yu.~Ukhalov, On $n$-dimensional simplices satisfying inclusions $S\subset[0,1]^n\subset nS$,
+\emph{Model. Anal. Inform. Sist.} \textbf{24} (2017), no.~5, 578--595.
+
+\bibitem{NUAbsorption2018}
+M.~V.~Nevskii and A.~Yu.~Ukhalov, On minimal absorption index for an $n$-dimensional simplex, \emph{Model. Anal.
+Inform. Sist.} \textbf{25} (2018), no.~1, 140--150.
+
+\bibitem{NUCube2018}
+M.~V.~Nevskii and A.~Yu.~Ukhalov, On optimal interpolation by linear functions on an $n$-dimensional cube,
+\emph{Model. Anal. Inform. Sist.} \textbf{25} (2018), no.~3, 291--311 (in Russian); English transl.: \emph{Aut.
+Control Comp. Sci.} \textbf{52} (2018), no.~7, 828--842.
+
+\bibitem{NUSurvey2021}
+M.~Nevskii and A.~Ukhalov, Estimates for interpolation projectors and related problems in computational geometry,
+preprint (2021), \href{https://arxiv.org/abs/2108.00880}{arXiv:2108.00880}.
+
+\bibitem{Rutovitz}
+D.~Rutovitz, Some parameters associated with finite-dimensional Banach spaces, \emph{J. London Math. Soc.}
+\textbf{40} (1965), 241--255.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}
