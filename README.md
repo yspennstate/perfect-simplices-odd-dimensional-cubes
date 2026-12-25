@@ -1,5 +1,7 @@
 # Perfect simplices in odd-dimensional cubes and the strictness threshold for linear interpolation
 
+Zenodo: [doi:10.5281/zenodo.24708267](https://doi.org/10.5281/zenodo.24708267) (all versions).
+
 Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jerusalem.
 
 The absorption index of a simplex S in the cube Q_n = [-1,1]^n is the least ratio of a homothety about its centre of
