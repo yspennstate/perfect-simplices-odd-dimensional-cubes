@@ -16,7 +16,7 @@ Let theta_n be the least norm of a linear interpolation projector with nodes in 
 xi_n <= (n+1)(theta_n - 1)/2 + 1 and asked for the least n_0 beyond which the inequality is always strict; it was known
 that 8 <= n_0 <= 53. The paper proves n_0 = 8.
 
-- `paper/main.tex`, `paper/main.pdf`: the paper (amsart).
+- `paper/main.tex`, [`paper/main.pdf`](paper/main.pdf) ([Zenodo version](https://doi.org/10.5281/zenodo.24708268)): the paper (amsart).
 - `simplex_checks.py`: builds the tree simplices for 2 <= n <= 21 in exact rational arithmetic and checks their
   absorption index, the boundary condition for odd n, and the eight-dimensional simplex with xi = 225/28.
 - `check_constants.py`: the constants of the lower bounds and the gaps for n = 8, ..., 13.
